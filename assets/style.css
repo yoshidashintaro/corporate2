@@ -1207,3 +1207,5 @@ body[data-site="corp"] .drawer { inset: 0; padding-top: 84px; z-index: 48; }
   .philo .verse, .philo .promise p, .philo .eyebrow, .philo .eyebrow small { color:#282522; }
   .site-footer,.msg,.job-types { overflow-wrap:anywhere; }
 }
+
+.sample-disclosure { padding-top:16px; } .sample-movie-poster { display:block; width:100%; aspect-ratio:16 / 9; object-fit:cover; border-radius:var(--radius-m); margin:8px 0; } [data-sample-video] video { width:100%; border-radius:var(--radius-m); } [data-sample-video] video[hidden] { display:none; }

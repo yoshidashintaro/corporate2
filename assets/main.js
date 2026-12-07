@@ -16,7 +16,7 @@
     shogai: { name: "障がい福祉", color: "var(--biz-shogai)" },
   };
 
-  /* ---------------- 拠り所（現行サイト掲載の施設名より。所在地は名称・沿革からの推定＝要確認） ---------------- */
+  /* ---------------- 拠り所（現行サイト掲載の施設名より。所在地は名称・沿革からの推定による掲載例） ---------------- */
   const CITIES = {
     takasago: { name: "高砂市", pref: "兵庫県", lon: 134.79, lat: 34.76, nx: 0, ny: 0, lx: 5, ly: -15, anchor: "start" },
     umeda:        { name: "大阪市北区（梅田）", pref: "大阪府", lon: 135.498, lat: 34.700, nx: 0, ny: -6, lx: 20, ly: -4, anchor: "start", hq: true },
@@ -438,7 +438,7 @@
       const c = CITIES[active], list = facsOf(active).filter((f) => !hasWelfare(active) || f.biz !== "shogai");
       panel.innerHTML = `<h3>${c.name}<small>${c.pref}</small></h3>
         ${c.hq ? '<p class="hint">法人本部（大阪駅前第一ビル6階）があります。</p>' : ""}
-        <ul>${list.map((f) => `<li><i style="background:${BIZ[f.biz].color}"></i><div>${f.biz === "gairai" && active === "tadaoka" ? '<a href="facility.html">' + esc(f.name) + '</a>' : esc(f.name)}${c.check ? '<span class="check">所在地要確認</span>' : ""}<small>${BIZ[f.biz].name}｜${esc(f.note)}</small></div></li>`).join("")}</ul>
+        <ul>${list.map((f) => `<li><i style="background:${BIZ[f.biz].color}"></i><div>${f.biz === "gairai" && active === "tadaoka" ? '<a href="facility.html">' + esc(f.name) + '</a>' : esc(f.name)}${c.check ? '<span class="check">所在地の掲載例</span>' : ""}<small>${BIZ[f.biz].name}｜${esc(f.note)}</small></div></li>`).join("")}</ul>
         ${hasWelfare(active) ? '<a class="link-more" href="welfare.html#' + active + '">' + welfareAreas[active] + 'の障がい福祉施設一覧へ</a>' : ""}
         ${list.length ? '<a class="link-more" href="business.html#' + list[0].biz + '">この地域の事業を見る</a>' : ""}`;
     };
@@ -460,10 +460,10 @@
     const facilities = FAC.filter((f) => f.biz === b);
     if (b === "kaigo") {
       const index = facilities.findIndex((facility) => facility.name === "通所リハビリセンター");
-      if (index >= 0) facilities.splice(index + 1, 0, {name: "訪問リハビリテーション", city: "tadaoka", note: "詳細【要確認】"});
+      if (index >= 0) facilities.splice(index + 1, 0, {name: "訪問リハビリテーション", city: "tadaoka", note: "自宅での生活動作を支援（掲載例）"});
     }
-    ul.innerHTML = facilities.map((f) => `<li><div>${esc(f.name)}<small>${CITIES[f.city].pref} ${CITIES[f.city].name}｜${esc(b === "gairai" ? f.note.replace(/[・／、]?入院(?:設備)?(?:（[^）]*）)?/g, "") : f.note)}</small></div>${f.city === "tadaoka" && b === "gairai" ? '<a href="facility.html">ただおかメディカルクリニックの施設案内</a>' : '<small>施設別の案内【要確認】</small>'}</li>`).join("")
-      + OUTSIDE.filter((o) => o.biz === b).map((o) => `<li><div>${esc(o.name)}<small>${o.area}</small></div><small>公式サイト【要確認】</small></li>`).join("");
+    ul.innerHTML = facilities.map((f) => `<li><div>${esc(f.name)}<small>${CITIES[f.city].pref} ${CITIES[f.city].name}｜${esc(b === "gairai" ? f.note.replace(/[・／、]?入院(?:設備)?(?:（[^）]*）)?/g, "") : f.note)}</small></div>${f.city === "tadaoka" && b === "gairai" ? '<a href="facility.html">ただおかメディカルクリニックの施設案内</a>' : '<a href="sample-facility.html">施設の利用案内（サンプル）</a>'}</li>`).join("")
+      + OUTSIDE.filter((o) => o.biz === b).map((o) => `<li><div>${esc(o.name)}<small>${o.area}</small></div><a href="sample-facility.html">案内ページ（サンプル）</a></li>`).join("");
   });
 
   const sites = ["児童発達支援","放課後等デイサービス","就労継続支援","グループホーム"];
@@ -491,7 +491,7 @@
     visitForm.elements.target.value = params.get("job") || "";
     visitForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      $("[role=status]",visitForm).textContent = "入力内容を確認しました。送信先は【要確認】です。";
+      $("[role=status]",visitForm).textContent = "入力内容を確認しました。サンプル受付番号は DEMO-001 です。";
     });
   }
  
@@ -539,7 +539,7 @@
       if (welfareTarget) p.set("welfare", welfareTarget);
       const target = $("[data-welfare-target]");
       target.hidden = !welfareTarget;
-      target.textContent = welfareTarget ? welfareTarget + "の求人【要確認】" : "";
+      target.textContent = welfareTarget ? welfareTarget + "の求人（掲載サンプル）" : "";
       history.replaceState(null, "", "jobs.html" + (p.toString() ? "?" + p : ""));
       count.textContent = hit.length;
       const labels = [...st.type, ...st.area, ...st.emp, ...st.fac.map((f) => FACILITIES[f].name)];
