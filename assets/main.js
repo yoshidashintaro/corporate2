@@ -9,16 +9,15 @@
 
   /* ---------------- 事業 ---------------- */
   const BIZ = {
-    gairai: { name: "外来診療", color: "var(--biz-gairai)" },
-    zaitaku: { name: "在宅診療", color: "var(--biz-zaitaku)" },
+    gairai: { name: "外来・入院", color: "var(--biz-gairai)" },
+    zaitaku: { name: "在宅医療", color: "var(--biz-zaitaku)" },
     biyou: { name: "美容医療", color: "var(--biz-biyou)" },
     kaigo: { name: "介護", color: "var(--biz-kaigo)" },
     shogai: { name: "障がい福祉", color: "var(--biz-shogai)" },
   };
 
-  /* ---------------- 拠り所（現行サイト掲載の施設名より。所在地は名称・沿革からの推定による掲載例） ---------------- */
+  /* ---------------- 拠り所（現行サイト掲載の施設名より。所在地は名称・沿革からの推定＝要確認） ---------------- */
   const CITIES = {
-    takasago: { name: "高砂市", pref: "兵庫県", lon: 134.79, lat: 34.76, nx: 0, ny: 0, lx: 5, ly: -15, anchor: "start" },
     umeda:        { name: "大阪市北区（梅田）", pref: "大阪府", lon: 135.498, lat: 34.700, nx: 0, ny: -6, lx: 20, ly: -4, anchor: "start", hq: true },
     shinsaibashi: { name: "大阪市中央区（心斎橋）", pref: "大阪府", lon: 135.501, lat: 34.673, nx: 6, ny: 8, lx: 18, ly: 4, anchor: "start" },
     tadaoka:      { name: "泉北郡忠岡町", pref: "大阪府", lon: 135.401, lat: 34.487, nx: 8, ny: -6, lx: 18, ly: 0, anchor: "start" },
@@ -81,12 +80,12 @@
     { id: "j06", title: "理学療法士（医療リハビリ）", type: "PT/OT/ST", emp: "正職員", fac: "central", salary: "月給 000,000円〜", hours: "8:30〜17:30", holiday: "4週8休", img: "rehab-pt.jpg", isNew: true },
     { id: "j07", title: "作業療法士（児童発達支援）", type: "PT/OT/ST", emp: "正職員", fac: "support", salary: "月給 000,000円〜", hours: "9:00〜18:00", holiday: "日曜・他シフト", img: "disability-care.jpg" },
     { id: "j08", title: "介護職員（サ高住）", type: "介護・福祉職", emp: "正職員", fac: "care", salary: "月給 000,000円〜（資格手当あり）", hours: "シフト制（夜勤あり）", holiday: "月9日〜", img: "care-staff.jpg" },
-    { id: "j09", site: "児童発達支援", title: "児童指導員", type: "介護・福祉職", emp: "パート", fac: "support", salary: "時給 0,000円〜", hours: "10:00〜18:00 の間で応相談", holiday: "シフト制", img: "wheelchair-talk.jpg" },
+    { id: "j09", title: "児童指導員", type: "介護・福祉職", emp: "パート", fac: "support", salary: "時給 0,000円〜", hours: "10:00〜18:00 の間で応相談", holiday: "シフト制", img: "wheelchair-talk.jpg" },
     { id: "j10", title: "受付・カウンセラー", type: "医療事務・本部職", emp: "正職員", fac: "beauty", salary: "月給 000,000円〜", hours: "10:00〜19:00（シフト制）", holiday: "月8日〜", img: "lobby.jpg" },
     { id: "j11", title: "本部 採用・広報スタッフ", type: "医療事務・本部職", emp: "正職員", fac: "beauty", salary: "月給 000,000円〜", hours: "9:00〜18:00", holiday: "土日祝休み", img: "team-laptop.jpg" },
   ];
   JOBS.forEach((j) => { j.area = FACILITIES[j.fac].area; j.facName = FACILITIES[j.fac].name; j.biz = FACILITIES[j.fac].biz; });
-  const OPTS = { type: ["医師", "看護師", "PT/OT/ST", "介護・福祉職", "医療事務・本部職", "介護事務員", "送迎ドライバー", "放射線技師", "介護支援専門員（ケアマネジャー）"], area: ["大阪府", "兵庫県", "奈良県"], emp: ["正職員", "パート", "非常勤"] };
+  const OPTS = { type: ["医師", "看護師", "PT/OT/ST", "介護・福祉職", "医療事務・本部職"], area: ["大阪府", "兵庫県", "奈良県"], emp: ["正職員", "パート", "非常勤"] };
   Object.assign(window.EMI, { JOBS, FACILITIES, OPTS });
 
   /* ---------------- 水彩フィルタ ---------------- */
@@ -100,7 +99,7 @@
   /* 法人サイト：浮遊ピル型ヘッダー＋ドロップダウン */
   const CORP_MENU = [
     { label: "EMIFULL<br>について", text: "EMIFULLについて", href: "about.html", en: "ABOUT", child: [["about.html#message", "理事長メッセージ"], ["about.html#pmvv", "理念（PMVV）"], ["about.html#outline", "法人概要"], ["about.html#history", "沿革"], ["about.html#access", "本部アクセス"]] },
-    { label: "事業<br>案内", text: "事業案内", href: "business.html", en: "BUSINESS", child: [["business.html#gairai", "外来診療"], ["business.html#biyou", "美容医療"], ["business.html#zaitaku", "在宅診療"], ["business.html#kaigo", "介護"], ["business.html#shogai", "障がい福祉"]] },
+    { label: "事業<br>案内", text: "事業案内", href: "business.html", en: "BUSINESS", child: [["business.html#gairai", "外来・入院"], ["business.html#biyou", "美容医療"], ["business.html#zaitaku", "在宅医療"], ["business.html#kaigo", "介護"], ["business.html#shogai", "障がい福祉"]] },
     { label: "グループ<br>マップ", text: "グループマップ", href: "business.html#locations", en: "GROUP MAP", child: [["business.html#locations", "関西のグループマップ"], ["facility.html", "施設詳細（例）"]] },
     { label: "お知らせ", text: "お知らせ", href: "index.html#news", en: "NEWS" },
   ];
@@ -193,11 +192,11 @@
           </div>
           <nav class="foot-cols" aria-label="サイトマップ">
             <div><h4>Corporate</h4><ul><li><a href="index.html">TOP</a></li><li><a href="about.html">EMIFULLについて</a></li><li><a href="about.html#message">理事長メッセージ</a></li><li><a href="about.html#outline">法人概要・沿革</a></li><li><a href="index.html#news">お知らせ</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></div>
-            <div><h4>Business</h4><ul><li><a href="business.html#gairai">外来診療</a></li><li><a href="business.html#biyou">美容医療</a></li><li><a href="business.html#zaitaku">在宅診療</a></li><li><a href="business.html#kaigo">介護</a></li><li><a href="business.html#shogai">障がい福祉</a></li><li><a href="business.html#locations">グループマップ</a></li></ul></div>
+            <div><h4>Business</h4><ul><li><a href="business.html#gairai">外来・入院</a></li><li><a href="business.html#biyou">美容医療</a></li><li><a href="business.html#zaitaku">在宅医療</a></li><li><a href="business.html#kaigo">介護</a></li><li><a href="business.html#shogai">障がい福祉</a></li><li><a href="business.html#locations">グループマップ</a></li></ul></div>
             <div><h4>Recruit</h4><ul><li><a href="recruit.html">採用情報</a></li><li><a href="recruit.html#work">部門・職種紹介</a></li><li><a href="interview.html">スタッフインタビュー</a></li><li><a href="recruit.html#data">データで見るEMIFULL</a></li><li><a href="system.html">制度・働く環境</a></li><li><a href="recruit.html#faq">採用Q&amp;A</a></li></ul></div>
           </nav>
         </div>
-        <div class="foot-sub"><a href="privacy.html">プライバシーポリシー</a><a href="#">応募者情報の取り扱い</a><a href="#">サイトのご利用について</a><a href="https://www.instagram.com/emifull1122/" target="_blank" rel="noopener">Instagram</a><a href="#">YouTube</a></div>
+        <div class="foot-sub"><a href="#">プライバシーポリシー</a><a href="#">応募者情報の取り扱い</a><a href="#">サイトのご利用について</a><a href="https://www.instagram.com/emifull1122/" target="_blank" rel="noopener">Instagram</a><a href="#">YouTube</a></div>
         <p class="copyright">© EMIFULL All Rights Reserved.</p>
       </div>
     </footer>`;
@@ -364,47 +363,99 @@
       `;
   });
 
+  /* ---------------- 関西グループマップ ---------------- */
+  const X = (lon) => (lon - 134.74) * 500;
+  const Y = (lat) => (34.92 - lat) * 610;
+  const pts = (arr) => arr.map(([lo, la]) => `${X(lo).toFixed(1)},${Y(la).toFixed(1)}`).join(" ");
+  const WATER = [[134.62,34.76],[134.70,34.76],[134.80,34.73],[134.88,34.70],[134.95,34.68],[135.00,34.65],[135.07,34.64],[135.13,34.65],[135.20,34.68],[135.27,34.71],[135.34,34.72],[135.40,34.70],[135.43,34.67],[135.43,34.62],[135.45,34.58],[135.42,34.52],[135.38,34.47],[135.33,34.42],[135.26,34.37],[135.18,34.33],[135.12,34.30],[135.08,34.26],[135.10,34.20],[134.62,34.20]];
+  const AWAJI = [[134.99,34.61],[135.03,34.58],[134.98,34.50],[134.93,34.42],[134.88,34.33],[134.83,34.24],[134.75,34.20],[134.70,34.25],[134.80,34.40],[134.88,34.50],[134.95,34.58]];
+  const BIWA = [[135.86,35.12],[135.90,35.05],[135.93,35.00],[135.97,35.02],[136.00,35.08],[136.02,35.12]];
+  const BORDERS = [
+    [[135.43,34.70],[135.42,34.78],[135.44,34.86],[135.47,34.93],[135.47,35.0],[135.50,35.05]],
+    [[135.50,35.05],[135.58,34.98],[135.66,34.92],[135.70,34.85]],
+    [[135.70,34.85],[135.67,34.75],[135.65,34.62],[135.68,34.50],[135.66,34.40],[135.60,34.33]],
+    [[135.10,34.28],[135.25,34.32],[135.40,34.33],[135.60,34.33]],
+    [[135.70,34.85],[135.85,34.75],[136.00,34.72],[136.05,34.72]],
+    [[135.50,35.05],[135.40,35.12]],
+    [[135.60,34.33],[135.75,34.30],[135.90,34.26],[136.05,34.25]],
+  ];
+  const PREFS = [["兵庫県", 135.00, 34.86], ["大阪府", 135.56, 34.56], ["奈良県", 135.84, 34.44], ["京都府", 135.60, 34.89], ["和歌山県", 135.36, 34.385]];
+
+  $$("[data-kansai-map]").forEach((root) => {
+    const svgWrap = $(".map-holder", root), panel = $(".loc-panel", root), filterEl = $(".map-filter", root), areasEl = $(".loc-areas", root);
+    let biz = "all", active = null;
+    const facsOf = (c) => FAC.filter((f) => f.city === c && (biz === "all" || f.biz === biz));
+    filterEl.innerHTML = [["all", "すべて", "var(--c-text)"], ...Object.entries(BIZ).map(([k, v]) => [k, v.name, v.color])]
+      .map(([k, n, c]) => `<button type="button" data-biz="${k}" aria-pressed="${k === "all"}"><i style="background:${c}"></i>${n}</button>`).join("");
+
+    const draw = () => {
+      let pins = "";
+      Object.entries(CITIES).forEach(([key, c]) => {
+        const n = facsOf(key).length, total = FAC.filter((f) => f.city === key).length;
+        const x = X(c.lon) + c.nx, y = Y(c.lat) + c.ny;
+        const r = 10 + Math.min(total, 8) * 0.9;
+        const bizs = [...new Set(FAC.filter((f) => f.city === key).map((f) => f.biz))];
+        const ring = bizs.map((b, i) => { const a0 = (i / bizs.length) * Math.PI * 2 - Math.PI / 2, a1 = ((i + 1) / bizs.length) * Math.PI * 2 - Math.PI / 2, R = r + 3.5;
+          if (bizs.length === 1) return `<circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="${BIZ[b].color}" stroke-width="3"/>`;
+          return `<path d="M${x + R * Math.cos(a0)},${y + R * Math.sin(a0)} A${R},${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x + R * Math.cos(a1)},${y + R * Math.sin(a1)}" fill="none" stroke="${BIZ[b].color}" stroke-width="3"/>`; }).join("");
+        pins += `<g class="pin${n ? "" : " is-dim"}${active === key ? " is-active" : ""}" data-city="${key}" tabindex="0" role="button" aria-label="${c.name}：${n}の拠り所">
+          <circle class="halo" cx="${x}" cy="${y}" r="${r + 9}"/>${ring}<circle class="core" cx="${x}" cy="${y}" r="${r}"/><text class="num" x="${x}" y="${y}">${n}</text>
+          <text class="city" x="${x + c.lx}" y="${y + c.ly}" text-anchor="${c.anchor}" dominant-baseline="central">${c.name.replace(/（.*）/, "").replace("泉北郡", "").replace("加古郡", "")}${c.hq ? "・本部" : ""}</text></g>`;
+      });
+      svgWrap.innerHTML = `<svg class="map-svg" viewBox="0 0 600 340" role="img" aria-label="関西のグループマップ（概略図）">
+        <rect class="land" x="0" y="0" width="600" height="340" style="stroke:none"/>
+        <polygon points="${pts(WATER)}" fill="#d6ecec" stroke="#c9d9d6" stroke-width="1.2"/>
+        <polygon class="island" points="${pts(AWAJI)}"/>
+        <polygon points="${pts(BIWA)}" fill="#d6ecec"/>
+        ${BORDERS.map((b) => `<polyline class="border" points="${pts(b)}"/>`).join("")}
+        ${PREFS.map(([n, lo, la]) => `<text class="pref" x="${X(lo)}" y="${Y(la)}" text-anchor="middle">${n}</text>`).join("")}
+        <text x="${X(135.22)}" y="${Y(34.55)}" text-anchor="middle" style="font:400 22px var(--font-script);fill:#7fa9ab">Osaka Bay</text>
+        ${pins}
+      </svg>`;
+      $$(".pin", svgWrap).forEach((g) => {
+        const go = () => select(g.dataset.city);
+        g.addEventListener("click", go);
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      });
+      // エリアボタン
+      const prefs = {};
+      Object.entries(CITIES).forEach(([k, c]) => { (prefs[c.pref] = prefs[c.pref] || []).push(k); });
+      areasEl.innerHTML = Object.entries(prefs).map(([p, ks]) => ks.filter((k) => facsOf(k).length).map((k) =>
+        `<button type="button" data-city="${k}" aria-pressed="${active === k}">${p}　${CITIES[k].name}<span>${facsOf(k).length}</span></button>`).join("")).join("");
+      $$("button", areasEl).forEach((b) => b.addEventListener("click", () => select(b.dataset.city)));
+    };
+    const renderPanel = () => {
+      if (!active) {
+        const list = FAC.filter((f) => biz === "all" || f.biz === biz);
+        panel.innerHTML = `<h3>${biz === "all" ? "関西の拠り所" : BIZ[biz].name}<small>${list.length}の拠り所</small></h3>
+          <p class="hint">地図のピン、または下の地域を選ぶと、その地域の施設が表示されます。</p>`;
+        return;
+      }
+      const c = CITIES[active], list = facsOf(active);
+      panel.innerHTML = `<h3>${c.name}<small>${c.pref}・${list.length}の拠り所</small></h3>
+        ${c.hq ? '<p class="hint">法人本部（大阪駅前第一ビル6階）があります。</p>' : ""}
+        <ul>${list.map((f) => `<li><i style="background:${BIZ[f.biz].color}"></i><div>${esc(f.name)}${c.check ? '<span class="check">所在地要確認</span>' : ""}<small>${BIZ[f.biz].name}｜${esc(f.note)}</small></div></li>`).join("")}</ul>
+        <a class="link-more" href="business.html#${list[0] ? list[0].biz : "gairai"}">この地域の事業を見る</a>`;
+    };
+    const select = (k) => { active = active === k ? null : k; draw(); renderPanel(); };
+    filterEl.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      biz = b.dataset.biz; $$("button", filterEl).forEach((x) => x.setAttribute("aria-pressed", x === b));
+      if (active && !facsOf(active).length) active = null;
+      draw(); renderPanel();
+    });
+    draw(); renderPanel();
+    const out = $(".loc-outside", root);
+    if (out) out.textContent = `関西以外：${OUTSIDE.map((o) => `${o.name}（${o.area}）`).join("、")}。所在地確認中：${UNPLACED.join("、")}。`;
+  });
+
   /* ---------------- Business page: facility lists ---------------- */
   $$("[data-fac-list]").forEach((ul) => {
     const b = ul.dataset.facList;
-    const facilities = FAC.filter((f) => f.biz === b);
-    if (b === "kaigo") {
-      const index = facilities.findIndex((facility) => facility.name === "通所リハビリセンター");
-      if (index >= 0) facilities.splice(index + 1, 0, {name: "訪問リハビリテーション", city: "tadaoka", note: "自宅での生活動作を支援（掲載例）"});
-    }
-    ul.innerHTML = facilities.map((f) => `<li><div>${esc(f.name)}<small>${CITIES[f.city].pref} ${CITIES[f.city].name}｜${esc(b === "gairai" ? f.note.replace(/[・／、]?入院(?:設備)?(?:（[^）]*）)?/g, "") : f.note)}</small></div>${f.city === "tadaoka" && b === "gairai" ? '<a href="facility.html">ただおかメディカルクリニックの施設案内</a>' : '<a href="sample-facility.html">施設の利用案内（サンプル）</a>'}</li>`).join("")
-      + OUTSIDE.filter((o) => o.biz === b).map((o) => `<li><div>${esc(o.name)}<small>${o.area}</small></div><a href="sample-facility.html">案内ページ（サンプル）</a></li>`).join("");
+    ul.innerHTML = FAC.filter((f) => f.biz === b).map((f) => `<li><div>${esc(f.name)}<small>${CITIES[f.city].pref} ${CITIES[f.city].name}｜${esc(f.note)}</small></div><a href="facility.html">詳しく ›</a></li>`).join("")
+      + OUTSIDE.filter((o) => o.biz === b).map((o) => `<li><div>${esc(o.name)}<small>${o.area}</small></div><a href="#">公式サイト ↗</a></li>`).join("");
   });
 
-  const sites = ["児童発達支援","放課後等デイサービス","就労継続支援","グループホーム"];
-
-  const businessFacilities = { gairai: ["central"], biyou: ["beauty"], zaitaku: ["home"], kaigo: ["care","central"], shogai: ["support"] };
-  const businessMatches = (job, business) => (businessFacilities[business] || []).includes(job.fac);
-  $$("[data-biz-jobs]").forEach((element) => {
-    const business = element.dataset.bizJobs;
-    const types = [...new Set(JOBS.filter((job) => businessMatches(job,business)).map((job) => job.type))];
-    element.innerHTML = types.map((type) => '<a href="jobs.html?biz='+business+'&type='+encodeURIComponent(type)+'">'+esc(type)+'の求人を見る</a>').join("");
-    if (business === "shogai") element.insertAdjacentHTML("beforeend", sites.map((site) => '<a href="jobs.html?biz=shogai&type='+encodeURIComponent("介護・福祉職")+'&site='+encodeURIComponent(site)+'">'+site+'の求人を見る</a>').join(""));
-  });
-  const newsFilters = $("[data-news-filters]");
-  if (newsFilters) newsFilters.addEventListener("change", () => {
-    const category = $('select[name="category"]',newsFilters).value;
-    const region = $('select[name="region"]',newsFilters).value;
-    const rows = $$("li[data-category]");
-    rows.forEach((row) => { row.hidden = !!((category && category !== row.dataset.category) || (region && region !== row.dataset.region)); });
-    $("[data-news-empty]").hidden = rows.some((row) => !row.hidden);
-  });
-  const visitForm = $("[data-visit]");
-  if (visitForm) {
-    const params = new URLSearchParams(location.search);
-    visitForm.elements.kind.value = params.get("kind") === "tour" ? "tour" : "talk";
-    visitForm.elements.target.value = params.get("job") || "";
-    visitForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      $("[role=status]",visitForm).textContent = "入力内容を確認しました。サンプル受付番号は DEMO-001 です。";
-    });
-  }
- 
   /* ---------------- Select / quick search ---------------- */
   $$(".select").forEach((s) => { const u = () => s.classList.toggle("is-set", !!s.value); s.addEventListener("change", u); u(); });
   $$("form[data-quick]").forEach((f) => f.addEventListener("submit", (e) => {
@@ -429,37 +480,27 @@
 
   if (page === "jobs") {
     const form = $("#job-filter"), params = new URLSearchParams(location.search);
-    const business = form.elements.biz, site = form.elements.site;
-    business.value = params.get("biz") || "";
-    site.value = params.get("site") || "";
-    let welfareTarget = params.get("welfare") || "";
     const groups = { type: OPTS.type, area: OPTS.area, emp: OPTS.emp, fac: Object.keys(FACILITIES) };
     Object.entries(groups).forEach(([k, opts]) => {
       const sel = params.getAll(k).flatMap((v) => v.split(","));
       $(`[data-chips="${k}"]`, form).innerHTML = opts.map((o) => `<label class="chip"><input type="checkbox" name="${k}" value="${esc(o)}"${sel.includes(o) ? " checked" : ""}><span>${esc(k === "fac" ? FACILITIES[o].name : o)}</span></label>`).join("");
     });
     const out = $("#job-results"), count = $("#result-count"), cond = $("#result-cond");
-    const reset = () => { $$("input", form).forEach((i) => (i.checked = false)); business.value = ""; site.value = ""; welfareTarget = ""; render(); };
+    const reset = () => { $$("input", form).forEach((i) => (i.checked = false)); render(); };
     const render = () => {
       const st = {}; Object.keys(groups).forEach((k) => (st[k] = $$(`input[name="${k}"]:checked`, form).map((i) => i.value)));
-      const hit = JOBS.filter((j) => (!business.value || businessMatches(j, business.value)) && (!site.value || j.site === site.value) && (!welfareTarget || j.facName.replace(/\s/g, "") === welfareTarget.replace(/\s/g, "")) && (!st.type.length || st.type.includes(j.type)) && (!st.area.length || st.area.includes(j.area)) && (!st.emp.length || st.emp.includes(j.emp)) && (!st.fac.length || st.fac.includes(j.fac)));
+      const hit = JOBS.filter((j) => (!st.type.length || st.type.includes(j.type)) && (!st.area.length || st.area.includes(j.area)) && (!st.emp.length || st.emp.includes(j.emp)) && (!st.fac.length || st.fac.includes(j.fac)));
       const p = new URLSearchParams(); Object.entries(st).forEach(([k, v]) => v.length && p.set(k, v.join(",")));
-      if (business.value) p.set("biz", business.value);
-      if (site.value) p.set("site", site.value);
-      if (welfareTarget) p.set("welfare", welfareTarget);
-      const target = $("[data-welfare-target]");
-      target.hidden = !welfareTarget;
-      target.textContent = welfareTarget ? welfareTarget + "の求人（掲載サンプル）" : "";
       history.replaceState(null, "", "jobs.html" + (p.toString() ? "?" + p : ""));
       count.textContent = hit.length;
       const labels = [...st.type, ...st.area, ...st.emp, ...st.fac.map((f) => FACILITIES[f].name)];
       cond.textContent = labels.length ? "条件：" + labels.join("・") : "すべての求人";
       if (hit.length) { out.className = "job-list"; out.innerHTML = hit.map(jobCard).join(""); }
       else {
-        const alt = welfareTarget || site.value || business.value ? [] : st.type.length ? JOBS.filter((j) => st.type.includes(j.type)) : JOBS;
+        const alt = st.type.length ? JOBS.filter((j) => st.type.includes(j.type)) : JOBS;
         out.className = "";
         out.innerHTML = `<div class="zero"><p><b>条件に合う求人が見つかりませんでした。</b><br>条件を減らすか、近い求人をご覧ください。</p><button class="btn btn--ghost" type="button" id="zero-reset">条件をクリア</button></div>
-          <h3 ${alt.length ? "" : "hidden"} style="margin:28px 0 12px;font-size:16px">${st.type.length ? "同じ職種の求人（他エリア）" : "新着の求人"}</h3><div class="job-list">${alt.slice(0, 4).map(jobCard).join("")}</div>`;
+          <h3 style="margin:28px 0 12px;font-size:16px">${st.type.length ? "同じ職種の求人（他エリア）" : "新着の求人"}</h3><div class="job-list">${alt.slice(0, 4).map(jobCard).join("")}</div>`;
         $("#zero-reset").addEventListener("click", reset);
       }
     };
@@ -468,7 +509,6 @@
   if (page === "job") {
     const id = new URLSearchParams(location.search).get("id") || "j01";
     const j = JOBS.find((x) => x.id === id) || JOBS[0];
-    $$(".rev-box a[href^=\"visit.html\"]").forEach((link) => { link.href += "&job=" + encodeURIComponent(j.id); });
     document.title = j.title + "｜求人詳細｜EMIFULL 採用";
     $$("[data-job]").forEach((el) => (el.textContent = j[el.dataset.job]));
     $$("[data-job-img]").forEach((el) => (el.src = "img/" + j.img));
